@@ -213,7 +213,7 @@ export function renderSiteHeader(containerEl, settings = {}, activePath = '/') {
         <nav class="site-nav" aria-label="主導覽">${linksHtml}</nav>
         <div class="header-actions">
           <button type="button" class="btn btn-sm btn-ghost" id="btnToggleTheme">${isLight ? '深色模式' : '淺色模式'}</button>
-          <a class="btn btn-sm" href="/admin">後台</a>
+          
         </div>
       </div>
     </header>
@@ -240,7 +240,7 @@ export function renderSiteFooter(containerEl, settings = {}) {
         <span>
           <a href="/ads" style="margin-right:14px;">廣告看板</a>
           <a href="/shop" style="margin-right:14px;">作品賣場</a>
-          <a href="/admin">創作者後台</a>
+          
         </span>
       </div>
     </footer>
