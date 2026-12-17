@@ -465,3 +465,5 @@ button {
   justify-content: space-between;
   gap: 12px;
 }
+
+.brand-impact { font-family: Impact, "Arial Black", sans-serif; letter-spacing: 0.04em; }
