@@ -4,7 +4,7 @@ const PROGRESS_KEY = `${STORE_PREFIX}reading_progress`;
 const PREFS_KEY = `${STORE_PREFIX}user_prefs`;
 
 const DEFAULT_SETTINGS = {
-  site_title: 'A_MEDIA0108 個人出版工坊',
+  site_title: 'A_MEDIA0108',
   site_subtitle: '漫畫、短篇、專欄與創作實驗室',
   default_theme: 'dark',
   accent_color: '#e5a93c',
