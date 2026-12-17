@@ -57,6 +57,7 @@ export function updateUserPrefs(patch) {
   return next;
 }
 
+export function applyFavicon(url){ if(!url) return; let l=document.querySelector('link[rel="icon"]'); if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l);} l.href=url; }
 export function applyVisualPrefs(prefs = null, settings = null) {
   const p = prefs || getUserPrefs();
   const root = document.documentElement;
@@ -64,7 +65,7 @@ export function applyVisualPrefs(prefs = null, settings = null) {
   const activeFont = p.fontPreset || settings?.font_preset || 'sans-serif';
   const accent = settings?.accent_color || '#e5a93c';
 
-  root.setAttribute('data-theme', activeTheme);
+  root.setAttribute('data-theme', activeTheme); applyFavicon(settings?.favicon_url);
   root.setAttribute('data-font', activeFont);
   if (/^#[0-9a-fA-F]{3,8}$/.test(accent)) {
     root.style.setProperty('--accent', accent);
