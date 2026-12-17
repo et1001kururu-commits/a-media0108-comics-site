@@ -57,6 +57,7 @@
           <button type="button" class="btn btn-sm btn-ghost" data-tab="extras">短篇・專欄・賣場・任務</button>
           <button type="button" class="btn btn-sm btn-ghost" data-tab="ads">廣告看板牆</button>
           <button type="button" class="btn btn-sm btn-ghost" data-tab="theme">主題與版面設定</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnSitePreview">前台預覽</button>
         </div>
         <div class="admin-layout">
           <div id="adminEditorCol"></div>
@@ -71,8 +72,29 @@
           </aside>
         </div>
       </section>
+      <section id="sitePreviewPanel" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          <strong>前台預覽</strong>
+          <button type="button" class="btn btn-sm btn-primary" data-preview-width="100%">電腦版</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-preview-width="390px">手機版</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnPreviewReload">重新整理</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnPreviewBack">回控制台</button>
+        </div>
+        <div style="display:flex;justify-content:center;background:var(--bg-soft);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px;">
+          <iframe id="sitePreviewFrame" src="/" title="前台預覽" style="width:100%;height:75vh;border:0;border-radius:8px;background:#fff;"></iframe>
+        </div>
+      </section>
     </div>
   </main>
+<script>
+(function(){
+  var ws=document.getElementById('workspacePanel'),pv=document.getElementById('sitePreviewPanel'),fr=document.getElementById('sitePreviewFrame');
+  document.getElementById('btnSitePreview').addEventListener('click',function(){ws.style.display='none';pv.style.display='block';fr.src='/';});
+  document.getElementById('btnPreviewBack').addEventListener('click',function(){pv.style.display='none';ws.style.display='block';});
+  document.getElementById('btnPreviewReload').addEventListener('click',function(){fr.src=fr.src;});
+  pv.querySelectorAll('[data-preview-width]').forEach(function(b){b.addEventListener('click',function(){fr.style.width=b.getAttribute('data-preview-width');pv.querySelectorAll('[data-preview-width]').forEach(function(x){x.className='btn btn-sm btn-ghost';});b.className='btn btn-sm btn-primary';});});
+})();
+</script>
   <div id="siteFooter"></div>
   <script type="module" src="/assets/js/admin-editor.js"></script>
 </body>
