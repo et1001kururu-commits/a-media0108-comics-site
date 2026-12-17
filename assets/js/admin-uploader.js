@@ -256,3 +256,15 @@ export function createUploaderController({ dropZoneEl, fileInputEl, pickBtnEl, s
     }
   };
 }
+
+export async function uploadImageFile(file, scope = 'misc') {
+  const converted = await convertFileToWebp(file, 'manga');
+  const res = await fetch('/api/admin-upload', {
+    method: 'POST', cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base64Data: converted.base64Data, fileName: converted.fileName, scope, workId: scope, width: converted.width, height: converted.height, pageIndex: 1 })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.ok || !json.url) throw new Error(json.error || `上傳失敗 (${res.status})`);
+  return json.url;
+}

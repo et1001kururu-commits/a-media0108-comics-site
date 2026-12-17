@@ -7,7 +7,27 @@ import {
   escapeHtml,
   escapeAttr
 } from './store.js';
-import { createUploaderController } from './admin-uploader.js';
+import { createUploaderController, uploadImageFile } from './admin-uploader.js';
+
+
+function imageFieldHtml(label, name, value) {
+  return `<label class="field-label">${label}</label>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="text" class="input-ctrl" name="${name}" value="${escapeAttr(value || '')}" placeholder="上傳後自動填入，或貼網址" style="flex:1" />
+      <label class="btn btn-sm" style="cursor:pointer;white-space:nowrap">上傳圖片<input type="file" accept="image/*" data-upload-for="${name}" hidden /></label>
+    </div>`;
+}
+document.addEventListener('change', async (e) => {
+  const input = e.target.closest?.('[data-upload-for]');
+  if (!input || !input.files?.[0]) return;
+  const target = input.closest('form')?.querySelector(`[name="${input.dataset.uploadFor}"]`);
+  try {
+    showToast('圖片上傳中，自動轉 WebP');
+    const url = await uploadImageFile(input.files[0], 'covers');
+    if (target) { target.value = url; target.dispatchEvent(new Event('input', { bubbles: true })); }
+    showToast('圖片上傳完成');
+  } catch (err) { showToast(err.message || '上傳失敗', true); }
+});
 
 const state = {
   authenticated: false,
@@ -145,8 +165,7 @@ function renderWorksTab(col) {
           </div>
         </div>
         <div class="field-group">
-          <label class="field-label">封面圖片網址</label>
-          <input type="text" class="input-ctrl" name="cover_url" value="${escapeAttr(w.cover_url)}" placeholder="https://..." />
+          ${imageFieldHtml('封面圖片', 'cover_url', w.cover_url)}
         </div>
         <div class="field-group">
           <label class="field-label">簡介</label>
@@ -460,8 +479,7 @@ function renderExtrasTab(col) {
           ` : ''}
         </div>
         <div class="field-group">
-          <label class="field-label">圖片網址（選填）</label>
-          <input type="text" class="input-ctrl" name="${ent === 'columns' ? 'cover_url' : 'image_url'}" value="${escapeAttr(edit.cover_url || edit.image_url || '')}" />
+          ${imageFieldHtml('圖片（選填）', ent === 'columns' ? 'cover_url' : 'image_url', edit.cover_url || edit.image_url || '')}
         </div>
         <div class="field-group">
           <label class="field-label">內文或說明</label>
@@ -545,7 +563,7 @@ function renderAdsTab(col) {
           </div>
           <div class="field-group"><label class="field-label">排序權重</label><input type="number" class="input-ctrl" name="sort_order" value="${escapeAttr(ad.sort_order)}" /></div>
         </div>
-        <div class="field-group"><label class="field-label">看板圖片網址</label><input type="text" class="input-ctrl" name="image_url" value="${escapeAttr(ad.image_url)}" /></div>
+        <div class="field-group">${imageFieldHtml('看板圖片', 'image_url', ad.image_url)}</div>
         <div class="field-group"><label class="field-label">點擊跳轉網址</label><input type="text" class="input-ctrl" name="target_url" value="${escapeAttr(ad.target_url)}" /></div>
         <button type="submit" class="btn btn-primary">儲存看板</button>
       </form>
