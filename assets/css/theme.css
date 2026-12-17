@@ -477,3 +477,7 @@ button {
   .site-nav { order: 3; flex: 1 1 100%; }
   .nav-link { padding: 5px 10px; font-size: 13px; }
 }
+
+/* 品牌字：Impact，淺色全黑、深色全白 */
+.brand-impact, .brand-title { font-family: Impact, "Arial Black", sans-serif; color: #fff; }
+html[data-theme="light"] .brand-impact, html[data-theme="light"] .brand-title { color: #000; }
