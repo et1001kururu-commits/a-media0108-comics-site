@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     const settingsMap = await getSettingsMap();
     const cacheVersion = settingsMap.cache_version || '1';
     const settings = {
-      site_title: settingsMap.site_title || '阿媒個人出版工坊',
+      site_title: settingsMap.site_title || 'A_MEDIA0108 個人出版工坊',
       site_subtitle: settingsMap.site_subtitle || '漫畫、短篇、專欄與創作實驗室',
       default_theme: settingsMap.default_theme || 'dark',
       accent_color: settingsMap.accent_color || '#e5a93c',
