@@ -1,0 +1,10 @@
+/work /work.html 200
+/work/* /work.html 200
+/read /reader.html 200
+/read/* /reader.html 200
+/novel /reader.html?mode=novel 200
+/novel/* /reader.html?mode=novel 200
+/shop /work.html?view=shop 200
+/member /work.html?view=member 200
+/ads /work.html?view=ads 200
+/admin /admin.html 200
