@@ -4,7 +4,7 @@ import {
   getSessionFromRequest,
   buildSessionCookieHeader,
   buildClearSessionCookieHeader
-} from './_lib/auth.js';
+} from '../_lib/auth.js';
 
 function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') {

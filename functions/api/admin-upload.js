@@ -1,5 +1,5 @@
-import { requireAdminAuth } from './_lib/auth.js';
-import { uploadImageToMediaStore } from './_lib/media.js';
+import { requireAdminAuth } from '../_lib/auth.js';
+import { uploadImageToMediaStore } from '../_lib/media.js';
 
 function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') {

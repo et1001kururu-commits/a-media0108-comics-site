@@ -1,4 +1,4 @@
-import { requireAdminAuth } from './_lib/auth.js';
+import { requireAdminAuth } from '../_lib/auth.js';
 import {
   SHEET_SCHEMAS,
   ensureSheetSchema,
@@ -10,7 +10,7 @@ import {
   deleteSheetRowsByFilter,
   getSettingsMap,
   upsertSetting
-} from './_lib/sheets.js';
+} from '../_lib/sheets.js';
 
 const ENTITY_CONFIG = {
   works: { sheet: 'works', idKey: 'work_id' },

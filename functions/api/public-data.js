@@ -1,5 +1,5 @@
-import { readSheetRows, getSettingsMap } from './_lib/sheets.js';
-import { evaluateContentAccess } from './_lib/auth.js';
+import { readSheetRows, getSettingsMap } from '../_lib/sheets.js';
+import { evaluateContentAccess } from '../_lib/auth.js';
 
 function sortByNumAsc(a, b, key) {
   const na = Number(a[key]);
