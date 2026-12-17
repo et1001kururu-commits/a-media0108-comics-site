@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-font="sans-serif">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>閱讀器 — 阿媒個人出版工坊</title>
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <style>
+    body.reader-body { background: #090a0d; color: #f2f3f5; min-height: 100vh; }
+    .reader-chrome { position: fixed; left: 0; right: 0; z-index: 50; background: rgba(14, 16, 20, 0.92); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.12); transition: transform 0.2s ease, opacity 0.2s ease; }
+    .reader-top { top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .reader-bottom { bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .reader-chrome.is-hidden { opacity: 0; pointer-events: none; }
+    .reader-top.is-hidden { transform: translateY(-100%); }
+    .reader-bottom.is-hidden { transform: translateY(100%); }
+    .reader-stage { width: 100%; min-height: 100vh; padding: 64px 0 84px; display: flex; flex-direction: column; align-items: center; }
+    .comic-vertical-wrap { width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 0; }
+    .comic-page-slot { width: 100%; display: flex; align-items: center; justify-content: center; background: #111318; position: relative; overflow: hidden; }
+    .comic-page-slot img { width: 100%; height: auto; display: block; }
+    .comic-paged-wrap { width: 100%; max-width: 960px; min-height: calc(100vh - 150px); display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+    .comic-paged-wrap img { max-height: calc(100vh - 160px); width: auto; max-width: 100%; object-fit: contain; }
+    .chapter-end-box { width: 100%; max-width: 780px; margin: 28px auto 16px; padding: 20px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; }
+    .novel-wrap { width: 100%; max-width: 720px; margin: 12px auto; padding: 24px 20px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .novel-wrap.is-night { background: #14161a; color: #e6e8ec; }
+    .novel-wrap.is-day { background: #faf7f0; color: #1e2024; }
+  </style>
+</head>
+<body class="reader-body">
+  <header class="reader-chrome reader-top" id="readerTopBar">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <a class="btn btn-sm btn-ghost" id="btnBackWork" href="/">返回</a>
+      <div style="min-width:0;">
+        <div id="readerWorkTitle" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">載入中...</div>
+        <div id="readerChapterTitle" style="font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;" id="readerTopControls"></div>
+  </header>
+  <main class="reader-stage" id="readerStage">
+    <div class="empty-state" style="margin-top:48px;">正在載入章節內容...</div>
+  </main>
+  <footer class="reader-chrome reader-bottom" id="readerBottomBar">
+    <div id="readerBottomLeft" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+    <div id="readerBottomRight" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+  </footer>
+  <script type="module">
+    import { getUserPrefs, applyVisualPrefs, fetchPublicData, escapeHtml } from '/assets/js/store.js';
+    import { initComicReader } from '/assets/js/comic-reader.js';
+    import { initNovelReader } from '/assets/js/novel-reader.js';
+
+    function parseReaderParams() {
+      const params = new URLSearchParams(window.location.search);
+      let chapterId = String(params.get('chapterId') || params.get('ch') || '').trim();
+      const forcedMode = String(params.get('mode') || '').toLowerCase();
+      const pageParam = Math.max(1, Number(params.get('p') || params.get('page') || 1) || 1);
+      if (!chapterId) {
+        const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+        if ((parts[0] === 'read' || parts[0] === 'novel') && parts[1]) {
+          chapterId = decodeURIComponent(parts[1]);
+        }
+      }
+      return { chapterId, forcedMode, pageParam };
+    }
+
+    async function bootReader() {
+      const prefs = getUserPrefs();
+      applyVisualPrefs(prefs);
+      const { chapterId, forcedMode, pageParam } = parseReaderParams();
+      const stageEl = document.getElementById('readerStage');
+      if (!chapterId) {
+        stageEl.innerHTML = '<div class="empty-state" style="margin-top:48px;">缺少章節參數，無法開啟閱讀器。<br><a class="btn btn-sm btn-primary" href="/" style="margin-top:12px;">返回首頁</a></div>';
+        return;
+      }
+      try {
+        const payload = await fetchPublicData({ scope: 'chapter', chapterId });
+        const workType = forcedMode || String(payload?.work?.type || payload?.chapter?.work_type || 'manga').toLowerCase();
+        if (workType === 'novel') {
+          await initNovelReader({ payload, pageParam });
+        } else {
+          await initComicReader({ payload, pageParam });
+        }
+      } catch (err) {
+        stageEl.innerHTML = `<div class="empty-state" style="margin-top:48px;">${escapeHtml(err?.message || '載入章節失敗')}</div>`;
+      }
+    }
+
+    bootReader();
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-font="sans-serif">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>創作者後台 — 阿媒個人出版工坊</title>
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 960px) { .admin-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); align-items: start; } }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+    .input-ctrl { width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-elevated); font-size: 14px; }
+    textarea.input-ctrl { min-height: 90px; resize: vertical; }
+    .data-row-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; margin-bottom: 8px; }
+    .drop-zone { border: 2px dashed var(--border-strong); border-radius: var(--radius-md); padding: 24px 16px; text-align: center; background: var(--bg-soft); transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .drop-zone.is-dragover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .upload-queue-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-elevated); margin-bottom: 6px; font-size: 13px; }
+    .upload-queue-item[draggable="true"] { cursor: grab; }
+    .live-preview-box { padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-page); }
+    .status-toast { font-size: 13px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-elevated); margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div id="siteHeader"></div>
+  <main class="main-content">
+    <div class="container">
+      <section id="loginPanel" class="card" style="max-width:420px;margin:28px auto;padding:24px;">
+        <h1 class="section-title" style="margin-bottom:8px;">創作者後台登入</h1>
+        <p style="margin:0 0 16px;font-size:13px;color:var(--text-secondary);">驗證身分後透過伺服器端安全連線操作試算表與圖床，金鑰不會進入前端。</p>
+        <form id="loginForm">
+          <div class="field-group">
+            <label class="field-label" for="adminPasswordInput">管理員密碼</label>
+            <input type="password" class="input-ctrl" id="adminPasswordInput" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">登入後台</button>
+        </form>
+        <div id="loginMsg" style="margin-top:10px;font-size:13px;color:var(--danger);"></div>
+      </section>
+      <section id="workspacePanel" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <h1 class="section-title">創作者出版控制台</h1>
+            <div class="section-meta">作品、章節、短篇、專欄、賣場、廣告看板、主題設定與即時預覽</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-sm btn-ghost" id="btnReloadAll">重新同步試算表</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnLogout">登出</button>
+          </div>
+        </div>
+        <div id="adminToast" class="status-toast" style="display:none;"></div>
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" class="btn btn-sm btn-primary" data-tab="works">作品與排序</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-tab="chapters">章節與圖片上傳</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-tab="extras">短篇・專欄・賣場・任務</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-tab="ads">廣告看板牆</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-tab="theme">主題與版面設定</button>
+        </div>
+        <div class="admin-layout">
+          <div id="adminEditorCol"></div>
+          <aside class="card" style="padding:18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <strong>即時預覽區</strong>
+              <span class="tag tag-accent" id="previewBadge">所見即所得</span>
+            </div>
+            <div id="livePreviewBody" class="live-preview-box">
+              <div style="color:var(--text-muted);font-size:13px;">編輯欄位時將在此即時顯示預覽效果。</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+  <script type="module" src="/assets/js/admin-editor.js"></script>
+</body>
+</html>

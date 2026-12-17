@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-font="sans-serif">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿媒個人出版工坊</title>
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="section-block" id="continueSection" style="display:none;">
+        <div id="continueCard"></div>
+      </section>
+
+      <section class="section-block" id="worksSection">
+        <div class="section-header">
+          <h1 class="section-title">作品列表</h1>
+          <span class="section-meta" id="worksCount"></span>
+        </div>
+        <div class="works-grid" id="worksGrid">
+          <div class="empty-state">載入作品資料中...</div>
+        </div>
+      </section>
+
+      <section class="section-block" id="latestSection">
+        <div class="section-header">
+          <h2 class="section-title">最新更新</h2>
+          <span class="section-meta">近期發布章節</span>
+        </div>
+        <div class="latest-list" id="latestList">
+          <div class="empty-state">載入最新更新中...</div>
+        </div>
+      </section>
+
+      <section class="section-block" id="shortsSection" style="display:none;">
+        <div class="section-header">
+          <h2 class="section-title">圖文短篇流</h2>
+          <a class="btn btn-sm btn-ghost" href="/work?view=shorts">查看全部</a>
+        </div>
+        <div class="latest-list" id="shortsList"></div>
+      </section>
+
+      <section class="section-block" id="columnsSection" style="display:none;">
+        <div class="section-header">
+          <h2 class="section-title">作者專欄</h2>
+          <a class="btn btn-sm btn-ghost" href="/work?view=columns">查看全部</a>
+        </div>
+        <div class="latest-list" id="columnsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>

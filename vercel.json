@@ -1,0 +1,75 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ],
+      "source": "/assets/(.*)"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, s-maxage=300, stale-while-revalidate=86400"
+        }
+      ],
+      "source": "/api/public-data"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ],
+      "source": "/api/admin-(.*)"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/read",
+      "destination": "/reader.html"
+    },
+    {
+      "source": "/read/:chapterId",
+      "destination": "/reader.html"
+    },
+    {
+      "source": "/novel",
+      "destination": "/reader.html?mode=novel"
+    },
+    {
+      "source": "/novel/:chapterId",
+      "destination": "/reader.html?mode=novel"
+    },
+    {
+      "source": "/shop",
+      "destination": "/work.html?view=shop"
+    },
+    {
+      "source": "/member",
+      "destination": "/work.html?view=member"
+    },
+    {
+      "source": "/ads",
+      "destination": "/work.html?view=ads"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ]
+}
