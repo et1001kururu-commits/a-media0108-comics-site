@@ -84,6 +84,7 @@ export default async function handler(req, res) {
 }
 
 export async function onRequest(context) {
+  Object.assign(process.env, context.env || {});
   const url = new URL(context.request.url);
   let body = {};
   if (context.request.method !== 'GET') {
