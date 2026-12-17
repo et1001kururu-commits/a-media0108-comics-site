@@ -24,8 +24,13 @@ function resolveRouteParams() {
   return { view, workId };
 }
 
+
+const DEMO_WORKS=[{work_id:'demo1',title:'示範・粟特人 SOGDIANS',subtitle:'佔位卡，後台新增作品後自動替換',type:'manga',status:'ongoing'},{work_id:'demo2',title:'示範・用錯對話框的世界',subtitle:'佔位卡，看卡片排版用',type:'webtoon',status:'ongoing'}];
+const DEMO_ADS=[{title:'示範看板 01',sponsor_name:'A_MEDIA0108'},{title:'示範看板 02',sponsor_name:'合作夥伴位'},{title:'示範看板 03',sponsor_name:'駐村招募'}];
+const DEMO_SHOP=[{title:'示範商品・設定集',subtitle:'佔位，後台新增後替換',price_label:'NT$ 380',badge:'示範'},{title:'示範商品・明信片組',subtitle:'佔位，外部賣場連結',price_label:'NT$ 220',badge:'示範'}];
+
 function renderAdsView(root, adBoards = []) {
-  const tiles = (adBoards || [])
+  const tiles = (adBoards?.length?adBoards:DEMO_ADS)
     .map((ad) => {
       const target = ad.target_url ? `href="${escapeAttr(ad.target_url)}" target="_blank" rel="noopener noreferrer"` : '';
       const imgHtml = ad.image_url
@@ -49,7 +54,7 @@ function renderAdsView(root, adBoards = []) {
 }
 
 function renderShopView(root, shopItems = []) {
-  const cards = (shopItems || [])
+  const cards = (shopItems?.length?shopItems:DEMO_SHOP)
     .map((item) => {
       const linkBtn = item.external_url
         ? `<a class="btn btn-sm btn-primary" href="${escapeAttr(item.external_url)}" target="_blank" rel="noopener noreferrer">前往賣場</a>`
@@ -140,7 +145,7 @@ function renderMemberView(root) {
 }
 
 function renderWorksCatalog(root, works = []) {
-  const cards = (works || [])
+  const cards = (works?.length?works:DEMO_WORKS)
     .map((w) => {
       const workUrl = buildWorkUrl(w.work_id);
       const imgHtml = w.cover_url

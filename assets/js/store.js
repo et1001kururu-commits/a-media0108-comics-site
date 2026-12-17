@@ -12,10 +12,10 @@ const DEFAULT_SETTINGS = {
   announcement: '',
   nav_links: [
     { label: '首頁', path: '/', enabled: true },
-    { label: '作品館', path: '/work', enabled: true },
-    { label: '廣告牆', path: '/ads', enabled: true },
-    { label: '賣場', path: '/shop', enabled: true },
-    { label: '會員', path: '/member', enabled: false }
+    { label: '作品館', path: '/work.html', enabled: true },
+    { label: '廣告牆', path: '/work.html?view=ads', enabled: true },
+    { label: '賣場', path: '/work.html?view=shop', enabled: true },
+    { label: '會員', path: '/work.html?view=member', enabled: false }
   ],
   cache_version: '1'
 };
@@ -184,7 +184,7 @@ export function buildWorkUrl(workId) {
 export function renderSiteHeader(containerEl, settings = {}, activePath = '/') {
   if (!containerEl) return;
   const cfg = { ...DEFAULT_SETTINGS, ...(settings || {}) };
-  const navItems = Array.isArray(cfg.nav_links) ? cfg.nav_links : DEFAULT_SETTINGS.nav_links;
+  const navItems = (Array.isArray(cfg.nav_links) ? cfg.nav_links : DEFAULT_SETTINGS.nav_links).map(i=>({...i,path:{'/work':'/work.html','/ads':'/work.html?view=ads','/shop':'/work.html?view=shop','/member':'/work.html?view=member'}[i.path]||i.path}));
   const prefs = getUserPrefs();
   const isLight = prefs.theme === 'light';
 
