@@ -467,3 +467,13 @@ button {
 }
 
 .brand-impact { font-family: Impact, "Arial Black", sans-serif; letter-spacing: 0.04em; }
+
+/* 手機版頁首：品牌與導覽分兩行，避免擠爆 */
+@media (max-width: 640px) {
+  .site-header { height: auto; }
+  .site-header-inner { flex-wrap: wrap; padding: 8px 0; row-gap: 6px; }
+  .brand-mark { flex: 1 1 auto; }
+  .brand-title { font-size: 15px; }
+  .site-nav { order: 3; flex: 1 1 100%; }
+  .nav-link { padding: 5px 10px; font-size: 13px; }
+}
