@@ -58,6 +58,7 @@
           <button type="button" class="btn btn-sm btn-ghost" data-tab="ads">廣告看板牆</button>
           <button type="button" class="btn btn-sm btn-ghost" data-tab="theme">主題與版面設定</button>
           <button type="button" class="btn btn-sm btn-ghost" id="btnSitePreview">前台預覽</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnDevZone">開發者專區</button>
         </div>
         <div class="admin-layout">
           <div id="adminEditorCol"></div>
@@ -70,6 +71,16 @@
               <div style="color:var(--text-muted);font-size:13px;">編輯欄位時將在此即時顯示預覽效果。</div>
             </div>
           </aside>
+        </div>
+      </section>
+      <section id="devZonePanel" style="display:none;">
+        <div class="card" style="padding:18px;">
+          <strong>開發者專區・網站標籤圖示</strong>
+          <p style="font-size:13px;color:var(--text-secondary);">上傳 favicon，自動轉 WebP 存進設定，前台每頁套用</p>
+          <input type="file" id="faviconFile" accept="image/*" />
+          <button type="button" class="btn btn-sm btn-primary" id="btnFaviconUpload">上傳並套用</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnDevBack">回控制台</button>
+          <div id="faviconMsg" style="margin-top:8px;font-size:13px;"></div>
         </div>
       </section>
       <section id="sitePreviewPanel" style="display:none;">
@@ -89,6 +100,21 @@
 <script>
 (function(){
   var ws=document.getElementById('workspacePanel'),pv=document.getElementById('sitePreviewPanel'),fr=document.getElementById('sitePreviewFrame');
+  document.getElementById('btnDevZone').addEventListener('click',function(){ws.style.display='none';document.getElementById('devZonePanel').style.display='block';});
+  document.getElementById('btnDevBack').addEventListener('click',function(){document.getElementById('devZonePanel').style.display='none';ws.style.display='block';});
+  document.getElementById('btnFaviconUpload').addEventListener('click',async function(){
+    var f=document.getElementById('faviconFile').files[0],msg=document.getElementById('faviconMsg');
+    if(!f){msg.textContent='先選圖片';return;}
+    msg.textContent='轉檔上傳中';
+    var img=new Image(); img.src=URL.createObjectURL(f); await img.decode();
+    var c=document.createElement('canvas'); c.width=64; c.height=64;
+    c.getContext('2d').drawImage(img,0,0,64,64);
+    var data=c.toDataURL('image/webp',0.9);
+    var r=await fetch('/api/admin-upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base64Data:data,fileName:'favicon.webp',scope:'branding',workId:'favicon'})});
+    var j=await r.json(); if(!j.ok){msg.textContent=j.error||'上傳失敗';return;}
+    var r2=await fetch('/api/admin-content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save_settings',settings:{favicon_url:j.url}})});
+    var j2=await r2.json(); msg.textContent=j2.ok?'已套用，重新整理前台看標籤圖示':'儲存失敗';
+  });
   document.getElementById('btnSitePreview').addEventListener('click',function(){ws.style.display='none';pv.style.display='block';fr.src='/';});
   document.getElementById('btnPreviewBack').addEventListener('click',function(){pv.style.display='none';ws.style.display='block';});
   document.getElementById('btnPreviewReload').addEventListener('click',function(){fr.src=fr.src;});
