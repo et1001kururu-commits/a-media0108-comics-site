@@ -604,7 +604,7 @@ function renderThemeTab(col) {
       <strong>全站主題色、字體與公告設定</strong>
       <form id="settingsForm" style="margin-top:12px;">
         <div class="field-grid">
-          <div class="field-group"><label class="field-label">網站主標題</label><input type="text" class="input-ctrl" name="site_title" value="${escapeAttr(s.site_title || '阿媒個人出版工坊')}" /></div>
+          <div class="field-group"><label class="field-label">網站主標題</label><input type="text" class="input-ctrl" name="site_title" value="${escapeAttr(s.site_title || 'A_MEDIA0108 個人出版工坊')}" /></div>
           <div class="field-group"><label class="field-label">網站副標題</label><input type="text" class="input-ctrl" name="site_subtitle" value="${escapeAttr(s.site_subtitle || '')}" /></div>
           <div class="field-group">
             <label class="field-label">預設主題</label>

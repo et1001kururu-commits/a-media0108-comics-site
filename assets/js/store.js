@@ -4,7 +4,7 @@ const PROGRESS_KEY = `${STORE_PREFIX}reading_progress`;
 const PREFS_KEY = `${STORE_PREFIX}user_prefs`;
 
 const DEFAULT_SETTINGS = {
-  site_title: '阿媒個人出版工坊',
+  site_title: 'A_MEDIA0108 個人出版工坊',
   site_subtitle: '漫畫、短篇、專欄與創作實驗室',
   default_theme: 'dark',
   accent_color: '#e5a93c',
@@ -271,3 +271,25 @@ export const extensionsShell = {
     return { ok: false, unimplemented: true, message: '留言空殼介面已預留，尚未啟用' };
   }
 };
+
+// A_MEDIA0108 以 Impact 字體呈現
+(function wrapBrand() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => n.nodeValue.includes('A_MEDIA0108') && !['SCRIPT','STYLE','TEXTAREA','INPUT'].includes(n.parentNode.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split('A_MEDIA0108').forEach((part, i, arr) => {
+      frag.appendChild(document.createTextNode(part));
+      if (i < arr.length - 1) {
+        const span = document.createElement('span');
+        span.className = 'brand-impact';
+        span.textContent = 'A_MEDIA0108';
+        frag.appendChild(span);
+      }
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+})();

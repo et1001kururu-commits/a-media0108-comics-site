@@ -175,7 +175,7 @@ function renderWorkDetail(root, work, chapters = []) {
     root.innerHTML = '<div class="empty-state">找不到指定作品，可能尚未發布或網址有誤。</div>';
     return;
   }
-  document.title = `${work.title} — 阿媒個人出版工坊`;
+  document.title = `${work.title} — A_MEDIA0108 個人出版工坊`;
   const progress = getWorkProgress(work.work_id);
   const firstChapter = chapters[0] || null;
   const targetChapter = progress?.chapterId
@@ -273,27 +273,27 @@ async function initWorkPage() {
       renderSiteFooter(footerEl, data.settings);
     }
     if (view === 'ads') {
-      document.title = `廣告看板 — ${data?.settings?.site_title || '阿媒個人出版工坊'}`;
+      document.title = `廣告看板 — ${data?.settings?.site_title || 'A_MEDIA0108 個人出版工坊'}`;
       renderAdsView(rootEl, data.adBoards || []);
       return;
     }
     if (view === 'shop') {
-      document.title = `作品賣場 — ${data?.settings?.site_title || '阿媒個人出版工坊'}`;
+      document.title = `作品賣場 — ${data?.settings?.site_title || 'A_MEDIA0108 個人出版工坊'}`;
       renderShopView(rootEl, data.shopItems || []);
       return;
     }
     if (view === 'shorts') {
-      document.title = `圖文短篇流 — ${data?.settings?.site_title || '阿媒個人出版工坊'}`;
+      document.title = `圖文短篇流 — ${data?.settings?.site_title || 'A_MEDIA0108 個人出版工坊'}`;
       renderShortsView(rootEl, data.shorts || []);
       return;
     }
     if (view === 'columns') {
-      document.title = `作者專欄 — ${data?.settings?.site_title || '阿媒個人出版工坊'}`;
+      document.title = `作者專欄 — ${data?.settings?.site_title || 'A_MEDIA0108 個人出版工坊'}`;
       renderColumnsView(rootEl, data.columns || []);
       return;
     }
     if (view === 'member') {
-      document.title = `會員中心 — ${data?.settings?.site_title || '阿媒個人出版工坊'}`;
+      document.title = `會員中心 — ${data?.settings?.site_title || 'A_MEDIA0108 個人出版工坊'}`;
       renderMemberView(rootEl);
       return;
     }
