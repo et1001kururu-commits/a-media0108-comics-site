@@ -11,7 +11,7 @@ export const SHEET_SCHEMAS = {
 };
 
 export const DEFAULT_SETTINGS = [
-  ['site_title', '阿媒個人出版工坊', '網站主標題'],
+  ['site_title', 'A_MEDIA0108 個人出版工坊', '網站主標題'],
   ['site_subtitle', '漫畫、短篇、專欄與創作實驗室', '網站副標題'],
   ['default_theme', 'dark', '預設主題：dark 或 light'],
   ['accent_color', '#e5a93c', '主色調 HEX'],
