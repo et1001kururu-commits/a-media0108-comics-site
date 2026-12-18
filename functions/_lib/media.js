@@ -93,6 +93,7 @@ export async function uploadImageToMediaStore({
     headers: {
       Authorization: `Bearer ${cfg.token}`,
       Accept: 'application/vnd.github+json',
+      'User-Agent': 'a-media0108-comics-site',
       'X-GitHub-Api-Version': '2022-11-28'
     }
   });
@@ -114,6 +115,7 @@ export async function uploadImageToMediaStore({
     headers: {
       Authorization: `Bearer ${cfg.token}`,
       Accept: 'application/vnd.github+json',
+      'User-Agent': 'a-media0108-comics-site',
       'Content-Type': 'application/json',
       'X-GitHub-Api-Version': '2022-11-28'
     },
