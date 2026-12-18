@@ -160,7 +160,8 @@ export default async function handler(req, res) {
         author_note: chapterInput.author_note || '',
         content_text: chapterInput.content_text || '',
         access_type: chapterInput.access_type || 'free',
-        price: chapterInput.price ?? '0'
+        price: chapterInput.price ?? '0',
+        unit: chapterInput.unit || '話'
       };
 
       if (exists) {
