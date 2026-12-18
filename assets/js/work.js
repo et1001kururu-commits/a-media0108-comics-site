@@ -305,7 +305,7 @@ async function initWorkPage() {
     }
     if (workId) {
       const work = (data.works || []).find((w) => w.work_id === workId) || null;
-      const workChapters = (data.chapters || []).filter((c) => c.work_id === workId);
+      const workChapters = (data.chapters || []).filter((c) => c.work_id === workId).sort((a, b) => work?.chapter_order === 'desc' ? Number(b.chapter_num) - Number(a.chapter_num) : Number(a.chapter_num) - Number(b.chapter_num));
       renderWorkDetail(rootEl, work, workChapters);
     } else {
       renderWorksCatalog(rootEl, data.works || []);

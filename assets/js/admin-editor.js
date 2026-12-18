@@ -100,7 +100,7 @@ function renderWorksTab(col) {
     work_id: '', title: '', subtitle: '', type: 'manga', default_mode: 'rtl',
     cover_url: '', summary: '', status: 'ongoing',
     sort_order: String((state.data.works.length + 1) * 10),
-    access_type: 'free', price: '0', preview_chapters: '0', layout_preset: 'standard'
+    access_type: 'free', price: '0', preview_chapters: '0', layout_preset: 'standard', chapter_order: 'asc'
   };
   const sortedWorks = [...state.data.works].sort((a, b) => Number(a.sort_order || 999) - Number(b.sort_order || 999));
   const listHtml = sortedWorks.map((item, idx) => `
@@ -149,6 +149,13 @@ function renderWorksTab(col) {
               <option value="rtl" ${w.default_mode === 'rtl' ? 'selected' : ''}>右翻左 (rtl)</option>
               <option value="ltr" ${w.default_mode === 'ltr' ? 'selected' : ''}>左翻右 (ltr)</option>
               <option value="vertical" ${w.default_mode === 'vertical' ? 'selected' : ''}>直式捲動 (vertical)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">篇章排序</label>
+            <select class="input-ctrl" name="chapter_order">
+              <option value="asc" ${w.chapter_order !== 'desc' ? 'selected' : ''}>正序遞增（第一回在最上面）</option>
+              <option value="desc" ${w.chapter_order === 'desc' ? 'selected' : ''}>倒序遞減（最新回在最上面）</option>
             </select>
           </div>
           <div class="field-group">
