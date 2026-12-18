@@ -168,6 +168,13 @@ export async function fetchPublicData(options = {}) {
   return json;
 }
 
+export function formatChapterLabel(chapter) {
+  const num = chapter?.chapter_num ?? '';
+  const unit = String(chapter?.unit || '話').trim() || '話';
+  const title = String(chapter?.title || '').trim();
+  return `第 ${num} ${unit}${title ? ' ' + title : ''}`;
+}
+
 export function buildReaderUrl(chapter, work = null, pageNum = 1) {
   const workType = String(work?.type || chapter?.work_type || 'manga').toLowerCase();
   const rawId = String(chapter?.chapter_id || chapter || '');
