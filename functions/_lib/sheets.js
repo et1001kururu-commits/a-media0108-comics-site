@@ -1,5 +1,5 @@
 export const SHEET_SCHEMAS = {
-  works: ['work_id', 'title', 'subtitle', 'type', 'default_mode', 'cover_url', 'summary', 'status', 'sort_order', 'updated_at', 'access_type', 'price', 'preview_chapters', 'creator_id', 'layout_preset'],
+  works: ['work_id', 'title', 'subtitle', 'type', 'default_mode', 'cover_url', 'summary', 'status', 'sort_order', 'updated_at', 'access_type', 'price', 'preview_chapters', 'creator_id', 'layout_preset', 'chapter_order'],
   chapters: ['chapter_id', 'work_id', 'chapter_num', 'title', 'cover_url', 'page_count', 'status', 'published_at', 'author_note', 'content_text', 'access_type', 'price', 'unit'],
   pages: ['page_id', 'chapter_id', 'page_num', 'image_url', 'width', 'height', 'alt_text'],
   shorts: ['short_id', 'title', 'body', 'image_url', 'work_id', 'tags', 'status', 'created_at'],
