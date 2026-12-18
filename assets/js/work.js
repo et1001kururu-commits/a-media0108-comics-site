@@ -4,6 +4,7 @@ import {
   getWorkProgress,
   fetchPublicData,
   buildReaderUrl,
+  formatChapterLabel,
   buildWorkUrl,
   renderSiteHeader,
   renderSiteFooter,
@@ -201,7 +202,7 @@ function renderWorkDetail(root, work, chapters = []) {
         <a class="card latest-item" href="${escapeAttr(chUrl)}">
           <div style="min-width:0;">
             <div class="latest-chapter-title">
-              第 ${escapeHtml(ch.chapter_num)} 話 ${escapeHtml(ch.title || '')}
+              ${escapeHtml(formatChapterLabel(ch))}
               ${isLast ? '<span class="tag tag-accent" style="margin-left:8px;">上次閱讀</span>' : ''}
             </div>
             <div class="latest-date" style="margin-top:2px;">${escapeHtml((ch.published_at || '').slice(0, 10))}${ch.page_count ? `・${escapeHtml(ch.page_count)} 頁` : ''}</div>
@@ -240,7 +241,7 @@ function renderWorkDetail(root, work, chapters = []) {
     <section class="section-block">
       <div class="section-header">
         <h2 class="section-title">章節列表</h2>
-        <span class="section-meta">共 ${chapters.length} 話</span>
+        <span class="section-meta">共 ${chapters.length} ${escapeHtml(chapters[0]?.unit || '話')}</span>
       </div>
       <div class="latest-list">${chapterRows}</div>
     </section>
