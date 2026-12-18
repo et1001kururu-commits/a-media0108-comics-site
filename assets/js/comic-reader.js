@@ -3,6 +3,7 @@ import {
   updateUserPrefs,
   saveReadingProgress,
   buildReaderUrl,
+  formatChapterLabel,
   buildWorkUrl,
   escapeHtml,
   escapeAttr
@@ -72,7 +73,7 @@ export async function initComicReader({ payload, pageParam = 1 }) {
     workTitleEl.textContent = work.title || work.work_id || '作品';
   }
   if (chapterTitleEl) {
-    chapterTitleEl.textContent = `第 ${chapter.chapter_num || ''} 話 ${chapter.title || ''}`;
+    chapterTitleEl.textContent = formatChapterLabel(chapter);
   }
 
   function setChromeVisible(visible) {
@@ -129,7 +130,7 @@ export async function initComicReader({ payload, pageParam = 1 }) {
       ? `<div style="white-space:pre-line;color:var(--text-secondary);font-size:14px;">${escapeHtml(chapter.author_note)}</div>`
       : '';
     const nextBtnHtml = nextChapter
-      ? `<a class="btn btn-primary" href="${escapeAttr(buildReaderUrl(nextChapter, work, 1))}">下一話：第 ${escapeHtml(nextChapter.chapter_num)} 話 ${escapeHtml(nextChapter.title || '')}</a>`
+      ? `<a class="btn btn-primary" href="${escapeAttr(buildReaderUrl(nextChapter, work, 1))}">下一${escapeHtml(nextChapter.unit || '話')}：${escapeHtml(formatChapterLabel(nextChapter))}</a>`
       : `<a class="btn btn-ghost" href="${escapeAttr(buildWorkUrl(work.work_id))}">已至最新話，返回作品頁</a>`;
     const prevBtnHtml = prevChapter
       ? `<a class="btn btn-sm btn-ghost" href="${escapeAttr(buildReaderUrl(prevChapter, work, 1))}">上一話</a>`
