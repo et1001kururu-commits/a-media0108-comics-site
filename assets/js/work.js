@@ -10,7 +10,7 @@ import {
   renderSiteFooter,
   escapeHtml,
   escapeAttr
-} from './store.js';
+} from './store.js?v=7';
 
 function resolveRouteParams() {
   const params = new URLSearchParams(window.location.search);

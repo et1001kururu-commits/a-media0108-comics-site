@@ -10,7 +10,7 @@ import {
   renderSiteFooter,
   escapeHtml,
   escapeAttr
-} from './store.js';
+} from './store.js?v=7';
 
 function formatTypeLabel(type) {
   const t = String(type || 'manga').toLowerCase();
