@@ -170,16 +170,18 @@ export async function fetchPublicData(options = {}) {
 
 export function buildReaderUrl(chapter, work = null, pageNum = 1) {
   const workType = String(work?.type || chapter?.work_type || 'manga').toLowerCase();
-  const chId = encodeURIComponent(chapter?.chapter_id || chapter || '');
+  const rawId = String(chapter?.chapter_id || chapter || '');
+  const chId = encodeURIComponent(rawId);
   const pNum = Math.max(1, Number(pageNum || 1));
-  if (workType === 'novel') {
-    return `/novel/${chId}?p=${pNum}`;
+  const m = rawId.match(/^(.+)-ch(\d+)$/);
+  if (m && workType !== 'novel') {
+    return `/works/${encodeURIComponent(m[1])}/chapter-${m[2]}/#page-${pNum}`;
   }
-  return `/read/${chId}?p=${pNum}`;
+  return `/reader.html?chapterId=${chId}&p=${pNum}${workType === 'novel' ? '&mode=novel' : ''}`;
 }
 
 export function buildWorkUrl(workId) {
-  return `/work/${encodeURIComponent(workId || '')}`;
+  return `/works/${encodeURIComponent(workId || '')}/`;
 }
 
 export function renderSiteHeader(containerEl, settings = {}, activePath = '/') {
