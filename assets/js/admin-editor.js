@@ -268,7 +268,7 @@ function renderWorksTab(col) {
 function renderChaptersTab(col) {
   const ch = state.editingChapter || {
     chapter_id: '', work_id: state.data.works[0]?.work_id || '',
-    chapter_num: String((state.data.chapters.length || 0) + 1),
+    chapter_num: String((state.data.chapters.length || 0) + 1), unit: '',
     title: '', status: 'published', author_note: '', content_text: ''
   };
   const workOptions = state.data.works
@@ -277,7 +277,7 @@ function renderChaptersTab(col) {
   const chapterRows = state.data.chapters.map((c) => `
     <div class="card data-row-card">
       <div>
-        <strong>第 ${escapeHtml(c.chapter_num)} 話 ${escapeHtml(c.title || '')}</strong>
+        <strong>第 ${escapeHtml(c.chapter_num)} ${escapeHtml(c.unit || '話')} ${escapeHtml(c.title || '')}</strong>
         <span class="tag" style="margin-left:6px;">${escapeHtml(c.work_id)}</span>
         <span class="tag">${escapeHtml(c.status)}</span>
         <div style="font-size:12px;color:var(--text-muted);">頁數: ${escapeHtml(c.page_count || '0')}・ID: ${escapeHtml(c.chapter_id)}</div>
@@ -300,6 +300,10 @@ function renderChaptersTab(col) {
           <div class="field-group">
             <label class="field-label">話數（可填小數如 1.5）</label>
             <input type="text" class="input-ctrl" name="chapter_num" value="${escapeAttr(ch.chapter_num)}" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label">單位（回／話／章／篇，自行填）</label>
+            <input type="text" class="input-ctrl" name="unit" value="${escapeAttr(ch.unit || localStorage.getItem('chapter_unit') || '話')}" placeholder="例如 回" />
           </div>
           <div class="field-group">
             <label class="field-label">章節標題</label>
@@ -387,10 +391,11 @@ function renderChaptersTab(col) {
     const chapterPayload = {
       chapter_id: state.editingChapter?.chapter_id || '',
       work_id: fd.get('work_id'), chapter_num: fd.get('chapter_num'), title: fd.get('title'),
-      status: fd.get('status'), author_note: fd.get('author_note'), content_text: fd.get('content_text'),
+      status: fd.get('status'), unit: fd.get('unit') || '話', author_note: fd.get('author_note'), content_text: fd.get('content_text'),
       cover_url: uploadedPages[0]?.image_url || state.editingChapter?.cover_url || ''
     };
     try {
+      localStorage.setItem('chapter_unit', chapterPayload.unit || '話');
       await apiJson('/api/admin-content', {
         method: 'POST',
         body: JSON.stringify({
