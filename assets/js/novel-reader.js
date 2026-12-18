@@ -3,6 +3,7 @@ import {
   updateUserPrefs,
   saveReadingProgress,
   buildReaderUrl,
+  formatChapterLabel,
   buildWorkUrl,
   escapeHtml,
   escapeAttr
@@ -38,7 +39,7 @@ export async function initNovelReader({ payload, pageParam = 1 }) {
     workTitleEl.textContent = work.title || work.work_id || '作品';
   }
   if (chapterTitleEl) {
-    chapterTitleEl.textContent = `第 ${chapter.chapter_num || ''} 話 ${chapter.title || ''}`;
+    chapterTitleEl.textContent = formatChapterLabel(chapter);
   }
 
   function setChromeVisible(visible) {
@@ -134,7 +135,7 @@ export async function initNovelReader({ payload, pageParam = 1 }) {
     : '';
 
   const nextEndBtn = nextChapter
-    ? `<a class="btn btn-primary" href="${escapeAttr(buildReaderUrl(nextChapter, { type: 'novel' }, 1))}">下一章：第 ${escapeHtml(nextChapter.chapter_num)} 話 ${escapeHtml(nextChapter.title || '')}</a>`
+    ? `<a class="btn btn-primary" href="${escapeAttr(buildReaderUrl(nextChapter, { type: 'novel' }, 1))}">下一${escapeHtml(nextChapter.unit || '話')}：${escapeHtml(formatChapterLabel(nextChapter))}</a>`
     : `<a class="btn btn-ghost" href="${escapeAttr(buildWorkUrl(work.work_id))}">已至最新章節，返回作品頁</a>`;
 
   stageEl.innerHTML = `
