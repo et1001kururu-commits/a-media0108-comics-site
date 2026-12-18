@@ -503,3 +503,20 @@ img { max-width: 100%; height: auto; }
   h2 { font-size: clamp(20px, 5.5vw, 28px); }
   p, li { font-size: 17px; line-height: 1.7; }
 }
+
+/* 手機版專屬版面 */
+@media (max-width: 640px) {
+  body { padding-bottom: 64px; }
+  .site-header-inner { flex-wrap: nowrap; }
+  .site-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; justify-content: space-around;
+    background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  }
+  .nav-link { font-size: 16px; padding: 8px 14px; }
+  .works-grid { grid-template-columns: 1fr; gap: 20px; }
+  .latest-list { grid-template-columns: 1fr; }
+  .latest-item { padding: 16px; }
+  .brand-subtitle { display: block; }
+}
