@@ -485,11 +485,21 @@ button {
 html[data-theme="light"] .brand-impact, html[data-theme="light"] .brand-title { color: #000; }
 
 /* 標準字放大兩倍 */
-.brand-title { font-size: clamp(20px, 4.5vw, 34px); line-height: 1.05; }
+.brand-title { font-size: clamp(26px, 6vw, 38px); line-height: 1.05; }
 
 
 /* 液體式版面：字級與間距隨寬度流動，手機保留電腦版比例感 */
-html { font-size: clamp(13px, 1.6vw, 16px); }
+html { font-size: clamp(16px, 2.2vw, 18px); }
 body { font-size: 1rem; }
 .works-grid { grid-template-columns: repeat(auto-fill, minmax(min(42vw, 220px), 1fr)); }
 img { max-width: 100%; height: auto; }
+
+/* 手機字級放大，液體流動但不縮小 */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .nav-link { font-size: 15px; padding: 8px 12px; }
+  .brand-subtitle { font-size: 13px; }
+  h1 { font-size: clamp(26px, 7vw, 36px); }
+  h2 { font-size: clamp(20px, 5.5vw, 28px); }
+  p, li { font-size: 17px; line-height: 1.7; }
+}
