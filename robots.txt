@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a-media0108-comics-site.pages.dev/sitemap.xml
