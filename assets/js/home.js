@@ -4,6 +4,7 @@ import {
   getLatestReadingProgress,
   fetchPublicData,
   buildReaderUrl,
+  formatChapterLabel,
   buildWorkUrl,
   renderSiteHeader,
   renderSiteFooter,
@@ -117,7 +118,7 @@ function renderLatestList(latestChapters = []) {
         <a class="card latest-item" href="${escapeAttr(readUrl)}">
           <div style="min-width:0;">
             <div class="latest-work-tag">${escapeHtml(ch.work_title || ch.work_id)}</div>
-            <div class="latest-chapter-title">第 ${escapeHtml(ch.chapter_num)} 話 ${escapeHtml(ch.title || '')}</div>
+            <div class="latest-chapter-title">${escapeHtml(formatChapterLabel(ch))}</div>
           </div>
           <span class="latest-date">${escapeHtml((ch.published_at || '').slice(0, 10))}</span>
         </a>
