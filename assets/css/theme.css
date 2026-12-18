@@ -91,7 +91,7 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 clamp(12px, 3vw, 18px);
 }
 
 .site-announcement {
@@ -485,5 +485,11 @@ button {
 html[data-theme="light"] .brand-impact, html[data-theme="light"] .brand-title { color: #000; }
 
 /* 標準字放大兩倍 */
-.brand-title { font-size: 34px; line-height: 1.05; }
-@media (max-width: 640px) { .brand-title { font-size: 30px; } }
+.brand-title { font-size: clamp(20px, 4.5vw, 34px); line-height: 1.05; }
+
+
+/* 液體式版面：字級與間距隨寬度流動，手機保留電腦版比例感 */
+html { font-size: clamp(13px, 1.6vw, 16px); }
+body { font-size: 1rem; }
+.works-grid { grid-template-columns: repeat(auto-fill, minmax(min(42vw, 220px), 1fr)); }
+img { max-width: 100%; height: auto; }
