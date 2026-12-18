@@ -507,6 +507,7 @@ img { max-width: 100%; height: auto; }
 /* 手機版專屬版面 */
 @media (max-width: 640px) {
   body { padding-bottom: 64px; }
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header-inner { flex-wrap: nowrap; }
   .site-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
